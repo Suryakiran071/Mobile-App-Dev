@@ -12,6 +12,7 @@ import android.widget.Toast
 import com.example.blm.R
 import com.example.blm.model.Poll
 import com.example.blm.model.PollOption
+import com.google.android.material.appbar.MaterialToolbar
 
 class PollCreateActivity : AppCompatActivity() {
 
@@ -26,6 +27,13 @@ class PollCreateActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_poll)
 
+        // ⭐ Toolbar Setup
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar_create_poll)
+        setSupportActionBar(toolbar)
+        supportActionBar?.title = "Create Poll"
+        toolbar.setTitleTextColor(resources.getColor(android.R.color.white))
+        toolbar.setNavigationOnClickListener { finish() }
+
         etTitle = findViewById(R.id.etTitle)
         llOptions = findViewById(R.id.llOptions)
         btnAddOption = findViewById(R.id.btnAddOption)
@@ -37,7 +45,7 @@ class PollCreateActivity : AppCompatActivity() {
                 Toast.makeText(this, "Max $MAX_OPTIONS options allowed", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            addOptionField() // dynamically add one EditText
+            addOptionField()
         }
 
         btnCreate.setOnClickListener {
@@ -47,7 +55,6 @@ class PollCreateActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Gather option texts from all EditTexts inside llOptions
             val optionTexts = mutableListOf<String>()
             for (i in 0 until llOptions.childCount) {
                 val v = llOptions.getChildAt(i)
@@ -63,7 +70,7 @@ class PollCreateActivity : AppCompatActivity() {
             }
 
             val options = optionTexts.map { text ->
-                PollOption(text = text) // PollOption uses nanoTime id by default
+                PollOption(text = text)
             }.toMutableList()
 
             val poll = Poll(title = title, options = options)
@@ -76,14 +83,13 @@ class PollCreateActivity : AppCompatActivity() {
         }
     }
 
-    // helper to add an EditText into llOptions
     private fun addOptionField() {
         val et = EditText(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).also {
-                it.topMargin = 16   // 16px (OK for now; works fine)
+                it.topMargin = 16
             }
             hint = "Option ${llOptions.childCount + 1}"
         }

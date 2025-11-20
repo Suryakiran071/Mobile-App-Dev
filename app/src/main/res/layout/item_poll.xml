@@ -4,17 +4,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="6dp">
+    android:layout_margin="12dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="8dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#DDDDDD"
+    app:cardUseCompatPadding="true">
 
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="12dp">
+        android:padding="16dp">
 
-        <!-- Title + Delete Icon Row -->
+        <!-- Header Row -->
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
@@ -27,26 +30,35 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Poll Title"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/black"/>
 
-            <ImageView
+            <!-- Delete Button (SAFE) -->
+            <ImageButton
                 android:id="@+id/ivDeletePoll"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:padding="6dp"
-                android:src="@android:drawable/ic_delete"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_delete"
                 android:tint="@android:color/holo_red_dark"/>
         </LinearLayout>
 
-        <!-- OPTIONS CONTAINER (REQUIRED!) -->
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- OPTIONS CONTAINER -->
         <LinearLayout
             android:id="@+id/layoutOptions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="8dp"/>
-
+            android:orientation="vertical"/>
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

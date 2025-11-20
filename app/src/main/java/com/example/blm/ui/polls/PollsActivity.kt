@@ -11,6 +11,7 @@ import com.example.blm.R
 import com.example.blm.model.Poll
 import com.example.blm.viewmodel.PollsViewModel
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.appbar.MaterialToolbar
 
 class PollsActivity : AppCompatActivity() {
 
@@ -20,6 +21,17 @@ class PollsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_polls)
+
+        // ⭐ FIX: Make the toolbar actually show title
+        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar_polls)
+        setSupportActionBar(toolbar)
+        supportActionBar?.title = "Poll Details"
+        toolbar.setTitleTextColor(resources.getColor(android.R.color.white))
+
+        // Optional: back button
+        toolbar.setNavigationOnClickListener {
+            finish()
+        }
 
         // Load saved polls
         vm.load(this)
