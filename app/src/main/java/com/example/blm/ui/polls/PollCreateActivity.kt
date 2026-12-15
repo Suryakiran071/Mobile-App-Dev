@@ -14,6 +14,7 @@ import com.example.blm.model.Poll
 import com.example.blm.model.PollOption
 import com.google.android.material.appbar.MaterialToolbar
 
+
 class PollCreateActivity : AppCompatActivity() {
 
     private lateinit var llOptions: LinearLayout
@@ -22,17 +23,17 @@ class PollCreateActivity : AppCompatActivity() {
     private lateinit var btnCreate: Button
 
     private val MAX_OPTIONS = 6
+    private lateinit var tripId: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_poll)
 
-        // ⭐ Toolbar Setup
-        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar_create_poll)
-        setSupportActionBar(toolbar)
-        supportActionBar?.title = "Create Poll"
-        toolbar.setTitleTextColor(resources.getColor(android.R.color.white))
-        toolbar.setNavigationOnClickListener { finish() }
+        // Get Trip ID from intent
+        tripId = intent.getStringExtra(PollsActivity.TRIP_ID) ?: ""
+        if (tripId.isBlank()) {
+            throw IllegalStateException("Trip ID cannot be null or blank")
+        }
 
         etTitle = findViewById(R.id.etTitle)
         llOptions = findViewById(R.id.llOptions)
@@ -45,7 +46,7 @@ class PollCreateActivity : AppCompatActivity() {
                 Toast.makeText(this, "Max $MAX_OPTIONS options allowed", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            addOptionField()
+            addOptionField() // dynamically add one EditText
         }
 
         btnCreate.setOnClickListener {
@@ -55,6 +56,7 @@ class PollCreateActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Gather option texts from all EditTexts inside llOptions
             val optionTexts = mutableListOf<String>()
             for (i in 0 until llOptions.childCount) {
                 val v = llOptions.getChildAt(i)
@@ -70,26 +72,28 @@ class PollCreateActivity : AppCompatActivity() {
             }
 
             val options = optionTexts.map { text ->
-                PollOption(text = text)
+                PollOption(text = text) // PollOption uses nanoTime id by default
             }.toMutableList()
 
             val poll = Poll(title = title, options = options)
 
             val intent = Intent().apply {
                 putExtra(PollsActivity.EXTRA_NEW_POLL, poll as java.io.Serializable)
+                putExtra(PollsActivity.TRIP_ID, tripId)
             }
             setResult(Activity.RESULT_OK, intent)
             finish()
         }
     }
 
+    // helper to add an EditText into llOptions
     private fun addOptionField() {
         val et = EditText(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).also {
-                it.topMargin = 16
+                it.topMargin = 16   // 16px (OK for now; works fine)
             }
             hint = "Option ${llOptions.childCount + 1}"
         }
